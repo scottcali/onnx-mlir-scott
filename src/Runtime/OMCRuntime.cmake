@@ -34,3 +34,27 @@ set_target_properties(cruntime
 # Add more if used in the implementation.
 # ToFix: copy needed -l options from the compile option for model?
 target_link_libraries(cruntime PRIVATE m)
+
+# Also build a static libcruntime.a (same sources, PIC so it can be linked
+# into shared objects). Both libraries share the output name "cruntime".
+add_library(cruntime_static STATIC
+  OMExternalConstant.c
+  OMIndexLookup.c
+  OMInstrument.c
+  OMRandomNormal.c
+  OMRandomUniform.c
+  OMResize.c
+  OMSort.c
+  OMTopK.c
+  OMTensor.c
+  OMTensorList.c
+  OMUnique.c
+  OnnxDataType.c
+  ${ONNX_MLIR_SRC_ROOT}/src/Support/SmallFPConversion.c
+  )
+target_include_directories(cruntime_static PRIVATE ${ONNX_MLIR_SRC_ROOT}/include ${ONNX_MLIR_SRC_ROOT})
+set_target_properties(cruntime_static
+  PROPERTIES
+  OUTPUT_NAME cruntime
+  POSITION_INDEPENDENT_CODE TRUE
+  )
